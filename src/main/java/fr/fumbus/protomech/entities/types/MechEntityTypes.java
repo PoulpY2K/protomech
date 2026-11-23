@@ -1,0 +1,29 @@
+package fr.fumbus.protomech.entities.types;
+
+import fr.fumbus.protomech.Protomech;
+import fr.fumbus.protomech.entities.BaseMech;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+/**
+ * @author Jérémy Laurent <poulpy2k>
+ * @see "https://github.com/poulpy2k"
+ */
+public final class MechEntityTypes {
+    private static final ResourceKey<EntityType<?>> TEST_MECH_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Protomech.id("test_mech"));
+
+    public static final EntityType<BaseMech> TEST_MECH = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            TEST_MECH_KEY,
+            EntityType.Builder.of(BaseMech::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .build(TEST_MECH_KEY)
+    );
+
+    public static void initialize() {}
+}

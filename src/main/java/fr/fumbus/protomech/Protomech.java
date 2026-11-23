@@ -1,5 +1,6 @@
 package fr.fumbus.protomech;
 
+import fr.fumbus.protomech.entities.types.MechEntityTypes;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -21,7 +22,9 @@ public class Protomech implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
-		LOGGER.info("Hello Fabric world!");
+		LOGGER.info("Initializing Protomech...");
+		MechEntityTypes.initialize();
+		LOGGER.info("Protomech is initialized and ready !");
 	}
 
 	public static Identifier id(String path) {
