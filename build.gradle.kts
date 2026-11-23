@@ -39,6 +39,16 @@ loom {
 			sourceSet(sourceSets.getByName("client"))
 		}
 	}
+
+	runs.named("client") {
+		jvmArguments.add("-XX:+AllowEnhancedClassRedefinition")
+		jvmArguments.add("-javaagent:\"C:\\Users\\poulpyy\\.gradle\\caches\\modules-2\\files-2.1\\net.fabricmc\\sponge-mixin\\0.17.5+mixin.0.8.7\\cef8519a91129d0c21fa03bb9378f0e8ca810e5\\sponge-mixin-0.17.5+mixin.0.8.7.jar\"")
+	}
+
+	runs.named("server") {
+		jvmArguments.add("-XX:+AllowEnhancedClassRedefinition")
+		jvmArguments.add("-javaagent:\"C:\\Users\\poulpyy\\.gradle\\caches\\modules-2\\files-2.1\\net.fabricmc\\sponge-mixin\\0.17.5+mixin.0.8.7\\cef8519a91129d0c21fa03bb9378f0e8ca810e5\\sponge-mixin-0.17.5+mixin.0.8.7.jar\"")
+	}
 }
 
 fabricApi {
