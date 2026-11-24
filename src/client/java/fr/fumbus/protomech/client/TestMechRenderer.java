@@ -1,6 +1,7 @@
 package fr.fumbus.protomech.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import fr.fumbus.protomech.entities.BaseMech;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
@@ -35,12 +36,14 @@ public final class TestMechRenderer extends EntityRenderer<BaseMech, TestMechRen
     @Override
     public void extractRenderState(@NonNull BaseMech mech, @NonNull State state, float partialTick) {
         super.extractRenderState(mech, state, partialTick);
+        state.yaw = mech.getYRot(partialTick);
         blockModels.update(state.model, Blocks.IRON_BLOCK.defaultBlockState(), DISPLAY);
     }
 
     @Override
     public void submit(@NonNull State state, PoseStack pose, @NonNull SubmitNodeCollector nodes, @NonNull CameraRenderState camera) {
         pose.pushPose();
+        pose.rotateDegrees(Axis.YP, -state.yaw);
         pose.translate(-0.5, 0.0, -0.5);
         state.model.submit(pose, nodes, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         pose.popPose();
@@ -49,5 +52,6 @@ public final class TestMechRenderer extends EntityRenderer<BaseMech, TestMechRen
 
     public static final class State extends EntityRenderState {
         private final BlockModelRenderState model = new BlockModelRenderState();
+        private float yaw;
     }
 }
