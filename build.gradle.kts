@@ -23,11 +23,15 @@ gitVersioning.apply {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "GeckoLib"
+				url = uri("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+			}
+		}
+		filter { includeGroup("com.geckolib") }
+	}
 }
 
 loom {
@@ -65,6 +69,13 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+	implementation("com.geckolib:geckolib-fabric-${providers.gradleProperty("minecraft_version").get()}:${providers.gradleProperty("geckolib_version").get()}")
+
+	val lombok = "org.projectlombok:lombok:${providers.gradleProperty("lombok_version").get()}"
+	compileOnly(lombok)
+	annotationProcessor(lombok)
+	add("clientCompileOnly", lombok)
+	add("clientAnnotationProcessor", lombok)
 }
 
 tasks.processResources {

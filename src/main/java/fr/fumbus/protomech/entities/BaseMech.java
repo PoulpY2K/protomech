@@ -1,5 +1,10 @@
 package fr.fumbus.protomech.entities;
 
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.util.GeckoLibUtil;
+import lombok.Getter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +37,7 @@ import java.util.Optional;
 
 // Preserve Minecraft's entity equality based on the runtime entity ID.
 @SuppressWarnings("java:S2160")
-public class BaseMech extends Entity {
+public class BaseMech extends Entity implements GeoEntity {
 
     public static final double GRAVITY = 0.08;
     private static final float STEP_HEIGHT = 2.0F;
@@ -43,10 +48,19 @@ public class BaseMech extends Entity {
     private static final float STOP_SPEED = 0.001F;
     private static final float DAMAGE_TO_DESTROY = 4.0F;
 
+    @Getter
+    private final @NonNull AnimatableInstanceCache animatableInstanceCache = GeckoLibUtil.createInstanceCache(this);
+
+    @Getter
     private float damageTaken;
 
     public BaseMech(EntityType<?> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.@NonNull ControllerRegistrar controllers) {
+        // The Scout uses its rest pose for the static prototype.
     }
 
     @Override
@@ -164,6 +178,7 @@ public class BaseMech extends Entity {
         if (isRemoved()) {
             return true;
         }
+
         if (isInvulnerableToBase(source)) {
             return false;
         }

@@ -2,6 +2,7 @@ package fr.fumbus.protomech.entities.types;
 
 import fr.fumbus.protomech.Protomech;
 import fr.fumbus.protomech.entities.BaseMech;
+import lombok.experimental.UtilityClass;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,6 +14,8 @@ import net.minecraft.world.entity.MobCategory;
  * @author Jérémy Laurent <poulpy2k>
  * @see "https://github.com/poulpy2k"
  */
+
+@UtilityClass
 public final class MechEntityTypes {
     private static final ResourceKey<EntityType<?>> TEST_MECH_KEY =
             ResourceKey.create(Registries.ENTITY_TYPE, Protomech.id("test_mech"));
@@ -25,5 +28,7 @@ public final class MechEntityTypes {
                     .build(TEST_MECH_KEY)
     );
 
-    public static void initialize() {}
+    public static void initialize() {
+        // This method is intentionally left empty. It is used to trigger the static initialization of this class.
+    }
 }
