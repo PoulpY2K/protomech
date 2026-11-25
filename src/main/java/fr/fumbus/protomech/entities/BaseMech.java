@@ -26,7 +26,6 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -49,7 +48,7 @@ public class BaseMech extends Entity implements GeoEntity {
     private static final float DAMAGE_TO_DESTROY = 4.0F;
 
     @Getter
-    private final @NonNull AnimatableInstanceCache animatableInstanceCache = GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache animatableInstanceCache = GeckoLibUtil.createInstanceCache(this);
 
     @Getter
     private float damageTaken;
@@ -59,7 +58,7 @@ public class BaseMech extends Entity implements GeoEntity {
     }
 
     @Override
-    public void registerControllers(AnimatableManager.@NonNull ControllerRegistrar controllers) {
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         // The Scout uses its rest pose for the static prototype.
     }
 
@@ -154,7 +153,7 @@ public class BaseMech extends Entity implements GeoEntity {
     }
 
     @Override
-    protected void positionRider(@NonNull Entity passenger, Entity.@NonNull MoveFunction moveFunction) {
+    protected void positionRider(Entity passenger, MoveFunction moveFunction) {
         super.positionRider(passenger, moveFunction);
 
         if (passenger instanceof Player pilot) {
@@ -164,17 +163,17 @@ public class BaseMech extends Entity implements GeoEntity {
     }
 
     @Override
-    protected @NonNull InterpolationHandler createInterpolationHandler() {
+    protected InterpolationHandler createInterpolationHandler() {
         return LinearInterpolationHandler.create(this, 3);
     }
 
     @Override
-    public boolean hurtClient(@NonNull DamageSource source) {
+    public boolean hurtClient(DamageSource source) {
         return true;
     }
 
     @Override
-    public boolean hurtServer(@NonNull ServerLevel level, @NonNull DamageSource source, float damage) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         if (isRemoved()) {
             return true;
         }
@@ -196,7 +195,7 @@ public class BaseMech extends Entity implements GeoEntity {
         return true;
     }
 
-    protected void destroyMech(@NonNull ServerLevel level) {
+    protected void destroyMech(ServerLevel level) {
         kill(level);
         if (Boolean.TRUE.equals(level.getGameRules().get(GameRules.ENTITY_DROPS))) {
             ItemStack drop = new ItemStack(getDropItem());
@@ -205,23 +204,23 @@ public class BaseMech extends Entity implements GeoEntity {
         }
     }
 
-    protected @NonNull Item getDropItem() {
+    protected Item getDropItem() {
         return Items.IRON_BLOCK;
     }
 
     @Override
-    public boolean ignoreExplosion(@NonNull Explosion explosion) {
+    public boolean ignoreExplosion(Explosion explosion) {
         return explosion.getIndirectSourceEntity() instanceof Mob
                 && !explosion.level().getGameRules().get(GameRules.MOB_GRIEFING);
     }
 
     @Override
-    protected boolean canAddPassenger(@NonNull Entity passenger) {
+    protected boolean canAddPassenger(Entity passenger) {
         return passenger instanceof Player && super.canAddPassenger(passenger);
     }
 
     @Override
-    public @NonNull InteractionResult interact(@NonNull Player pilot, @NonNull InteractionHand hand, @NonNull Vec3 hit) {
+    public InteractionResult interact(Player pilot, InteractionHand hand, Vec3 hit) {
         if (pilot.isSpectator() || pilot.isSecondaryUseActive() || !canAddPassenger(pilot)) {
             return InteractionResult.PASS;
         }
@@ -242,17 +241,17 @@ public class BaseMech extends Entity implements GeoEntity {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.@NonNull Builder builder) {
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
         // BaseMech has no custom data to sync to clients yet.
     }
 
     @Override
-    protected void readAdditionalSaveData(@NonNull ValueInput input) {
+    protected void readAdditionalSaveData(ValueInput input) {
         // BaseMech has no custom data to restore from the world save yet.
     }
 
     @Override
-    protected void addAdditionalSaveData(@NonNull ValueOutput output) {
+    protected void addAdditionalSaveData(ValueOutput output) {
         // BaseMech has no custom data to write to the world save yet.
     }
 }
