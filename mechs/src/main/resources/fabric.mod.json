@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "protomech-mechs",
+	"version": "${version}",
+	"name": "Protomech Mechs",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/protomech-mechs/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"fr.fumbus.protomechmechs.ProtomechMechs"
+		],
+		"client": [
+			"fr.fumbus.protomechmechs.client.ProtomechMechsClient"
+		],
+		"fabric-datagen": [
+			"fr.fumbus.protomechmechs.client.ProtomechMechsDataGenerator"
+		]
+	},
+	"mixins": [
+		"protomech-mechs.mixins.json",
+		{
+			"config": "protomech-mechs.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": ">=5.5.7"
+	}
+}

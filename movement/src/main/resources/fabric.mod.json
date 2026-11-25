@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "protomech-movement",
+	"version": "${version}",
+	"name": "Protomech Movement",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/protomech-movement/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"fr.fumbus.protomechmovement.ProtomechMovement"
+		],
+		"client": [
+			"fr.fumbus.protomechmovement.client.ProtomechMovementClient"
+		],
+		"fabric-datagen": [
+			"fr.fumbus.protomechmovement.client.ProtomechMovementDataGenerator"
+		]
+	},
+	"mixins": [
+		"protomech-movement.mixins.json",
+		{
+			"config": "protomech-movement.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

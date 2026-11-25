@@ -15,3 +15,4 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = "protomech"
+include("mechs", "movement")
