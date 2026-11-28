@@ -41,6 +41,17 @@ allprojects  {
 		)
 	}
 
+	pluginManager.withPlugin("net.fabricmc.fabric-loom") {
+		repositories.exclusiveContent {
+			// Keep the verification exception for Loom-generated artifacts local.
+			forRepositories(
+				repositories.getByName("LoomGlobalMinecraft"),
+				repositories.getByName("LoomLocalMinecraft"),
+			)
+			filter { includeGroup("net.minecraft") }
+		}
+	}
+
 	repositories {
 		exclusiveContent {
 			forRepository {
