@@ -31,6 +31,16 @@ sonar {
 tasks.named("jar") { enabled = false }
 
 allprojects  {
+	dependencyLocking {
+		lockAllConfigurations()
+		// Loom selects these libraries based on the operating system.
+		ignoredDependencies.addAll(
+			"ca.weblite:java-objc-bridge",
+			"io.netty:netty-transport-native-epoll",
+			"io.netty:netty-transport-native-kqueue",
+		)
+	}
+
 	repositories {
 		exclusiveContent {
 			forRepository {
