@@ -55,7 +55,7 @@ jobs:
       - name: Build, test and generate report
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: ./gradlew build sonar --info --no-configuration-cache
+        run: ./gradlew build sonar --info --no-configuration-cache --no-daemon
 
       - name: capture build artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
