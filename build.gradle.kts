@@ -1,6 +1,7 @@
 plugins {
 	id("net.fabricmc.fabric-loom")
 	id("me.qoomon.git-versioning") version "6.4.4"
+	id("org.sonarqube") version "7.6.0.18749"
 	`maven-publish`
 }
 
@@ -17,6 +18,13 @@ gitVersioning.apply {
 
 	rev {
 		version = $$"${commit}"
+	}
+}
+
+sonar {
+	properties {
+		property("sonar.projectKey", "PoulpY2K_protomech")
+		property("sonar.organization", "poulp2k")
 	}
 }
 
