@@ -1,6 +1,6 @@
 plugins {
 	id("net.fabricmc.fabric-loom")
-	id("me.qoomon.git-versioning") version "6.4.4"
+	id("me.qoomon.git-versioning") version "7.0.0"
 	id("org.sonarqube") version "7.6.0.18749"
 	`maven-publish`
 }
